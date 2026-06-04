@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HAMKA – Himpunan Alumni Ma'had Ibnu Katsir</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <link href="tampilan.css" rel="stylesheet" />
+</head>
+<body x-data="hamkaApp()" @keydown.window="handleKeydown($event)" x-cloak>
+
+  <!-- ═══ NAVBAR ═══ -->
+  <header id="navbar" :class="{ scrolled: scrolled }">
+    <div class="nav-inner">
+      <a href="#beranda" class="nav-logo">
+        <img src="hamka.png" alt="Logo HAMKA" onerror="this.style.display='none'" />
+        <div class="nav-logo-text">
+          <span class="logo-name">HAMKA</span>
+          <span class="logo-sub">Himpunan Alumni Ma'had Ibnu Katsir</span>
+        </div>
+      </a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#beranda">Beranda</a></li>
+          <li><a href="#program">Program Alumni</a></li>
+          <li><a href="#kontak">Kontak</a></li>
+          <li><a href="#program" class="btn-nav">Gabung Program</a></li>
+        </ul>
+      </nav>
+      <button class="hamburger" @click="mobileOpen = !mobileOpen" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <nav class="mobile-menu" :class="{ open: mobileOpen }">
+      <a href="#beranda"  @click="mobileOpen=false">Beranda</a>
+      <a href="#program"  @click="mobileOpen=false">Program Alumni</a>
+      <a href="#kontak"   @click="mobileOpen=false">Kontak</a>
+      <a href="#program"  @click="mobileOpen=false" class="btn-nav-m">Gabung Program</a>
+    </nav>
+  </header>
+
+  <!-- ═══ HERO ═══ -->
+  <section id="beranda" style="position:relative;">
+    <div id="hero">
+      <div class="hero-inner">
+        <div class="hero-content">
+          <h1 class="hero-h1">
+            Menguatkan Ukhuwah Alumni Ibka,<br />
+            <span>Menjaga Al-Qur'an Bersama</span>
+          </h1>
+          <p class="hero-sub">
+            HAMKA adalah wadah silaturahmi, pembinaan, dan kontribusi alumni Ma'had Ibnu Katsir untuk terus bertumbuh bersama Al-Qur'an dan memberikan manfaat bagi umat.
+          </p>
+        </div>
+        <div class="hero-logo-wrap">
+          <div class="hero-logo-card">
+            <img src="hamka.png" alt="Logo HAMKA"
+              onerror="this.parentElement.innerHTML='<div class=\'logo-placeholder\'><div class=\'lp-icon\'>🕌</div><div style=\'font-weight:700;font-size:1.5rem;letter-spacing:.05em\'>HAMKA</div><div style=\'font-size:.7rem;opacity:.8;margin-top:.3rem\'>Himpunan Alumni<br/>Ma\'had Ibnu Katsir</div></div>'" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ PROGRAM ═══ -->
+  <section id="program" class="section">
+    <div class="section-inner">
+      <div class="section-header">
+        <h2 class="section-title">Program Untuk Alumni</h2>
+        <p class="section-sub">Berbagai program dirancang untuk membersamai alumni terus bertumbuh dan berkontribusi bersama HAMKA.</p>
+      </div>
+      <div class="programs-grid">
+        <template x-for="prog in programs" :key="prog.id">
+          <div class="prog-card">
+            
+            <h3 x-text="prog.nama"></h3>
+            <p x-text="prog.deskripsi"></p>
+            <a :href="prog.link || '#program'" target="_blank" rel="noopener" class="prog-link">Daftar Sekarang</a>
+          </div>
+        </template>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ KONTAK ═══ -->
+  <section id="kontak" class="section">
+    <div class="section-inner">
+      <div class="section-header text-center">
+        <span class="section-tag">Hubungi Kami</span>
+        <h2 class="section-title">Kontak HAMKA</h2>
+
+      </div>
+      <div class="kontak-grid">
+        <a :href="'https://wa.me/' + kontakData.whatsapp" target="_blank" rel="noopener" class="kontak-card">
+
+          <h4>WhatsApp</h4>
+          <p x-text="'+' + kontakData.whatsapp"></p>
+        </a>
+        <a :href="'https://instagram.com/' + kontakData.instagram" target="_blank" rel="noopener" class="kontak-card">
+
+          <h4>Instagram</h4>
+          <p x-text="'@' + kontakData.instagram"></p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ═══ 
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <h4>HAMKA</h4>
+        <p>Himpunan Alumni Ma'had Ibnu Katsir. Organisasi alumni pesantren-pesantren Ibnu Katsir di bawah Yayasan Ibnu Katsir.</p>
+        <p style="margin-top:.75rem;font-family:'Amiri',serif;font-size:1.05rem;color:rgba(255,255,255,.55);">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</p>
+      </div>
+      <div>
+        <h4>Navigasi</h4>
+        <a href="#beranda">Beranda</a>
+        <a href="#program">Program Alumni</a>
+        <a href="#kontak">Kontak</a>
+      </div>
+      <div>
+        <h4>Program</h4>
+        <a href="#program">Murojaah Mutqin</a>
+        <a href="#program">Kajian Bulanan</a>
+        <a href="#program">Reuni Alumni</a>
+        <a href="#program">Alumni Membangun</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 HAMKA – Himpunan Alumni Ma'had Ibnu Katsir</p>
+    </div>
+  </footer>-->
+
+  <!-- ═══ ADMIN LOGIN MODAL ═══ -->
+  <div class="modal-overlay" x-show="showLogin" @click.self="showLogin=false">
+    <div class="modal">
+      <h3>🔒 Login Admin Panel</h3>
+      <label>Password</label>
+      <input type="password" x-model="loginPass" @keyup.enter="doLogin()"
+             placeholder="Masukkan password admin..." autocomplete="current-password" />
+      <p x-show="loginErr" style="color:#DC3545;font-size:.83rem;margin-bottom:.75rem;" x-text="loginErr"></p>
+      <div class="modal-actions">
+        <button class="btn-sm btn-sm-ghost" @click="showLogin=false">Batal</button>
+        <button class="btn-sm btn-sm-primary" @click="doLogin()">Masuk</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ ADMIN PANEL ═══ -->
+  <div class="admin-panel" x-show="showAdmin">
+    <div class="admin-header">
+      <h2>⚙️ Admin Panel HAMKA</h2>
+      <button class="btn-sm btn-sm-ghost" @click="showAdmin=false; adminTab='program'">✕ Tutup</button>
+    </div>
+    <div class="admin-inner">
+      <div class="admin-tabs">
+        <button class="admin-tab" :class="{ active: adminTab==='program' }" @click="adminTab='program'">Program</button>
+        <button class="admin-tab" :class="{ active: adminTab==='agenda' }"  @click="adminTab='agenda'">Agenda</button>
+        <button class="admin-tab" :class="{ active: adminTab==='kontak' }"  @click="adminTab='kontak'">Kontak & Links</button>
+      </div>
+
+      <!-- TAB PROGRAM -->
+      <div x-show="adminTab==='program'">
+        <div class="admin-section">
+          <h3>Tambah Program Baru</h3>
+          <div class="admin-card">
+            <div class="admin-row">
+              <div class="form-group">
+                <label>Nama Program</label>
+                <input type="text" x-model="newProg.nama" placeholder="Nama program..." />
+              </div>
+              <div class="form-group" style="max-width:80px;">
+                <label>Ikon</label>
+                <input type="text" x-model="newProg.icon" placeholder="📖" />
+              </div>
+            </div>
+            <div class="admin-row">
+              <div class="form-group">
+                <label>Deskripsi</label>
+                <input type="text" x-model="newProg.deskripsi" placeholder="Deskripsi singkat..." />
+              </div>
+              <div class="form-group">
+                <label>Link Daftar</label>
+                <input type="url" x-model="newProg.link" placeholder="https://..." />
+              </div>
+            </div>
+            <button class="btn-sm btn-sm-primary" @click="addProgram()">+ Tambah Program</button>
+          </div>
+
+          <h3>Daftar Program</h3>
+          <div class="admin-card" style="padding:0;overflow:hidden;">
+            <div class="table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Ikon</th>
+                    <th>Nama Program</th>
+                    <th>Deskripsi</th>
+                    <th>Link</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <template x-for="p in programs" :key="p.id">
+                    <tr>
+                     
+                      <td data-label="Program" x-text="p.nama" style="font-weight:600;"></td>
+                      <td data-label="Deskripsi" x-text="p.deskripsi"></td>
+                      <td data-label="Link">
+                        <template x-if="p.link">
+                          <a :href="p.link" target="_blank" style="color:var(--green-light);font-size:.8rem;">🔗 Link</a>
+                        </template>
+                        <template x-if="!p.link">
+                          <span style="color:var(--gray-400);">–</span>
+                        </template>
+                      </td>
+                      <td data-label="">
+                        <button class="btn-sm btn-sm-danger"
+                          style="padding:.3rem .75rem;font-size:.78rem;"
+                          @click="deleteProgram(p.id)">Hapus</button>
+                      </td>
+                    </tr>
+                  </template>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB AGENDA -->
+      <div x-show="adminTab==='agenda'">
+        <div class="admin-section">
+          <h3>Tambah Agenda</h3>
+          <div class="admin-card">
+            <div class="admin-row">
+              <div class="form-group">
+                <label>Judul Agenda</label>
+                <input type="text" x-model="newAgenda.judul" placeholder="Judul acara..." />
+              </div>
+              <div class="form-group">
+                <label>Tanggal</label>
+                <input type="date" x-model="newAgenda.tanggal" />
+              </div>
+              <div class="form-group" style="max-width:120px;">
+                <label>Tipe</label>
+                <select x-model="newAgenda.tipe">
+                  <option value="online">Online</option>
+                  <option value="offline">Offline</option>
+                </select>
+              </div>
+            </div>
+            <div class="admin-row">
+              <div class="form-group">
+                <label>Keterangan</label>
+                <input type="text" x-model="newAgenda.keterangan" placeholder="Lokasi, waktu, atau catatan..." />
+              </div>
+            </div>
+            <button class="btn-sm btn-sm-primary" @click="addAgenda()">+ Tambah Agenda</button>
+          </div>
+
+          <h3>Daftar Agenda</h3>
+          <div class="admin-card" style="padding:0;overflow:hidden;">
+            <div class="table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Judul</th><th>Tanggal</th><th>Tipe</th><th>Keterangan</th><th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <template x-for="a in agendas" :key="a.id">
+                    <tr>
+                      <td data-label="Judul"      x-text="a.judul" style="font-weight:600;"></td>
+                      <td data-label="Tanggal"    x-text="a.tanggal"></td>
+                      <td data-label="Tipe">
+                        <span class="pill-tag"
+                          :class="a.tipe==='online'?'badge-online':'badge-offline'"
+                          x-text="a.tipe==='online'?'Online':'Offline'"></span>
+                      </td>
+                      <td data-label="Keterangan" x-text="a.keterangan"></td>
+                      <td data-label="">
+                        <button class="btn-sm btn-sm-danger"
+                          style="padding:.3rem .75rem;font-size:.78rem;"
+                          @click="deleteAgenda(a.id)">Hapus</button>
+                      </td>
+                    </tr>
+                  </template>
+                  <template x-if="agendas.length === 0">
+                    <tr><td colspan="5" style="text-align:center;color:var(--gray-400);padding:1.5rem;">Belum ada agenda.</td></tr>
+                  </template>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB KONTAK -->
+      <div x-show="adminTab==='kontak'">
+        <div class="admin-section">
+          <h3>Pengaturan Kontak & Links</h3>
+          <div class="admin-card">
+            <div class="admin-row">
+              <div class="form-group">
+                <label>Nomor WhatsApp (tanpa +)</label>
+                <input type="tel" x-model="kontakData.whatsapp" placeholder="6281234567890" />
+              </div>
+              <div class="form-group">
+                <label>Username Instagram</label>
+                <input type="text" x-model="kontakData.instagram" placeholder="hamka_ibka" />
+              </div>
+            </div>
+            <div class="admin-row">
+              <div class="form-group">
+                <label>Link Google Form Pendaftaran</label>
+                <input type="url" x-model="kontakData.formLink" placeholder="https://forms.gle/..." />
+              </div>
+            </div>
+            <button class="btn-sm btn-sm-primary" @click="saveKontak()">💾 Simpan Perubahan</button>
+            <span x-show="savedMsg" style="margin-left:.75rem;color:var(--green-light);font-size:.875rem;">✓ Tersimpan!</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>
